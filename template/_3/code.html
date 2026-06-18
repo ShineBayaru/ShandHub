@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+
+<html lang="mn"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Үсчин, гоо сайхан - Sainshand Service Guide</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f0f4f8",
+                    "primary-fixed": "#dae2ff",
+                    "surface-dim": "#d6dade",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#edf1f5",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#006a2d",
+                    "on-tertiary-fixed-variant": "#005321",
+                    "surface-container-high": "#e4e9ed",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#0c56d0",
+                    "surface-variant": "#dfe3e7",
+                    "on-secondary-fixed": "#241a00",
+                    "secondary-fixed-dim": "#e9c349",
+                    "secondary-container": "#fed65b",
+                    "secondary-fixed": "#ffe088",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "tertiary-fixed-dim": "#4ae176",
+                    "inverse-primary": "#b2c5ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#5aef82",
+                    "on-primary-fixed-variant": "#0040a2",
+                    "outline-variant": "#c3c6d6",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#001848",
+                    "surface-container": "#eaeef2",
+                    "tertiary-fixed": "#6bff8f",
+                    "primary-container": "#0052cc",
+                    "primary": "#003d9b",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#574500",
+                    "on-primary-container": "#c4d2ff",
+                    "tertiary": "#004f20",
+                    "secondary": "#735c00",
+                    "surface-bright": "#f6fafe",
+                    "inverse-surface": "#2c3134",
+                    "background": "#f6fafe",
+                    "on-surface": "#171c1f",
+                    "on-secondary": "#ffffff",
+                    "outline": "#737685",
+                    "surface-container-highest": "#dfe3e7",
+                    "surface": "#f6fafe",
+                    "on-surface-variant": "#434654",
+                    "on-secondary-container": "#745c00",
+                    "on-tertiary-fixed": "#002109",
+                    "on-background": "#171c1f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "24px",
+                    "margin-desktop": "40px",
+                    "stack-sm": "12px",
+                    "stack-lg": "48px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "container-max": "1200px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "caption": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f6fafe; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .premium-border { border: 1.5px solid #735c00; }
+        .pulse-dot { width: 8px; height: 8px; background-color: #006a2d; border-radius: 50%; display: inline-block; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 106, 45, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(0, 106, 45, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 106, 45, 0); } }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-inverse-surface shadow-sm dark:shadow-none sticky top-0 z-50 h-20 flex items-center">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-20">
+<div class="flex items-center gap-stack-md">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed-dim cursor-pointer">Sainshand Service Guide</span>
+<nav class="hidden md:flex items-center gap-gutter ml-8">
+<a class="font-label-md text-label-md text-primary dark:text-primary-fixed-dim border-b-2 border-primary pb-1 hover:text-primary transition-colors" href="#">Categories</a>
+</nav>
+</div>
+<div class="flex items-center gap-stack-md">
+<div class="hidden lg:flex items-center bg-surface-container-high rounded-full px-4 py-2 w-64">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-full ml-2" placeholder="Search services..." type="text"/>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md hover:opacity-90 transition-all active:scale-95">Add Business</button>
+<button class="text-primary font-label-md text-label-md hover:underline">Login</button>
+</div>
+</div>
+</header>
+<main class="max-w-container-max mx-auto px-margin-desktop py-stack-md">
+<!-- Category Ad Banner -->
+<section class="relative w-full h-[280px] rounded-xl overflow-hidden mb-stack-lg shadow-sm">
+<div class="absolute inset-0 bg-gradient-to-r from-black/60 to-transparent z-10 flex flex-col justify-center px-12">
+<span class="text-secondary-container font-label-md text-label-md tracking-widest mb-2">ОНЦЛОХ ҮЙЛЧИЛГЭЭ</span>
+<h1 class="text-white font-display-lg text-display-lg leading-tight mb-4">Танд хамгийн ойр<br/>Гоо сайхны салонууд</h1>
+<button class="w-fit bg-secondary-container text-on-secondary-fixed px-8 py-3 rounded-lg font-label-md text-label-md hover:scale-105 transition-transform">Цаг авах</button>
+</div>
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="A professional and elegant modern beauty salon interior with plush leather chairs, large mirrors with warm ambient lighting, and sleek marble countertops. The scene is bright and airy with high-key lighting to emphasize cleanliness and luxury. The color palette is dominated by soft whites and warm wood tones, creating a welcoming and reliable atmosphere consistent with a high-end Mongolian desert hub service guide." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx3hwbDr7kYwrqMz8iPo-TXzRi6kftUsRHaxIsmGKhTA-P-xDHA-M06lc0HDJ9_XFSNrpXkbJZbgFd2u9ubnt2s9gKAcSsuTsBFOMyPYxommmIuOLTw6egElpm32cvnYjhc95AG_1M-9c2zjCwkhX180dM10svXGuvCsxu-NbjhlLm7SW1TN_JQJ5pTOWlug078tQYDOeYlW--_vM-MOchfcpu1d2J1NjmHAhdFfwnEJjCaq0PwfCh8vE1dqVSlyhg3vCPtux9Eu4"/>
+</section>
+<div class="flex flex-col md:flex-row gap-gutter">
+<!-- Sidebar Filters -->
+<aside class="w-full md:w-1/4 space-y-gutter">
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-outline-variant">
+<h3 class="font-headline-md text-headline-md mb-stack-md border-b border-outline-variant pb-2">Шүүлтүүр</h3>
+<!-- Neighborhoods -->
+<div class="mb-stack-md">
+<label class="font-label-md text-label-md block mb-3">Байршил (Баг)</label>
+<div class="space-y-2">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="rounded text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">1-р баг</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="rounded text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">2-р баг</span>
+</label>
+<label checked="" class="flex items-center gap-2 cursor-pointer group">
+<input checked="" class="rounded text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors font-semibold">3-р баг</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="rounded text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-body-md group-hover:text-primary transition-colors">4-р баг</span>
+</label>
+</div>
+</div>
+<!-- Price Range -->
+<div class="mb-stack-md">
+<label class="font-label-md text-label-md block mb-3">Үнийн дүн</label>
+<input class="w-full accent-primary" max="200000" min="10000" step="5000" type="range"/>
+<div class="flex justify-between text-caption mt-2 text-outline">
+<span>10,000₮</span>
+<span>200,000₮+</span>
+</div>
+</div>
+<!-- Rating -->
+<div class="mb-stack-md">
+<label class="font-label-md text-label-md block mb-3">Үнэлгээ</label>
+<div class="flex gap-1">
+<button class="p-2 border border-outline rounded hover:bg-primary-fixed transition-colors">4+</button>
+<button class="p-2 border border-outline rounded hover:bg-primary-fixed transition-colors">3+</button>
+<button class="p-2 border border-outline rounded hover:bg-primary-fixed transition-colors">Бүгд</button>
+</div>
+</div>
+</div>
+<div class="bg-primary-container p-6 rounded-xl text-on-primary-container shadow-sm">
+<h4 class="font-headline-md text-headline-md mb-2">Зар сурталчилгаа</h4>
+<p class="font-body-md text-body-md opacity-90 mb-4">Бизнесийн мэдээллээ энд байршуулах уу?</p>
+<button class="bg-on-primary-container text-primary-container px-4 py-2 rounded font-label-md text-label-md">Холбоо барих</button>
+</div>
+</aside>
+<!-- Results List -->
+<div class="w-full md:w-3/4">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-lg text-headline-lg">Үсчин, гоо сайхан (24)</h2>
+<select class="border-none bg-transparent font-label-md text-label-md focus:ring-0 text-primary">
+<option>Эрэмбэлэх: Шинэ нь эхэндээ</option>
+<option>Эрэмбэлэх: Үнэлгээгээр</option>
+<option>Эрэмбэлэх: Үнээр</option>
+</select>
+</div>
+<div class="grid grid-cols-1 gap-6">
+<!-- Premium Listing 1 -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden premium-border shadow-md flex flex-col lg:flex-row h-full group">
+<div class="lg:w-2/5 relative">
+<div class="absolute top-3 left-3 z-10 bg-secondary text-on-secondary px-3 py-1 rounded-full flex items-center gap-1 font-label-md text-caption">
+<span class="material-symbols-outlined text-[14px]">star</span>
+                                PREMIUM
+                            </div>
+<div class="grid grid-cols-3 grid-rows-2 h-full gap-1">
+<img class="col-span-2 row-span-2 w-full h-full object-cover" data-alt="A macro shot of a sophisticated hairstyling process with premium equipment, showing vibrant hair textures and professional stylists' hands in a clean, modern studio. The lighting is focused and warm, highlighting the high-quality service. The aesthetic is modern and professional, fitting the Sainshand Service Guide's premium standards." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK6SoEscJALzMjcxbHyl3j3tzQZSqW04mdmdHdNgEKW6l6E-JiY2QkvwbHHCOsEL4HmQy1gINdlvFHrvd9f-9wDXXjGfByx2zmPSwmFxu0OWBIA1WGX_W1aC1bHI2mzcq4wH4YwfiSVHsWi72Dcr8-Cq-F90pAkmSK1DNJM4H1NDL27ju2Yw2N2tEhZS69N6DXSLm0lezy_obG7CPSFpGZRMK0fMySbG1Llt7hAN5dnYm0t3DkCsUtEuZHumm_JvxntXbW2kXnWTQ"/>
+<img class="w-full h-full object-cover" data-alt="Close-up of luxury skincare products arranged on a marble surface with soft shadows and bright lighting, representing professional beauty services in Sainshand. High-end aesthetic with a clean, light-mode feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhqZMmF0DDEKnYhIX-pTr1iOXzXe0VtJjO1bB8k4Bcjj_uTfjvr4VEZ5kOfzo-LE9fd9PTTsgU18NNc3alTyhEo-Kdb8if0XHpnXSXhav_-B-C18yzHnLrm4w3XVr_LOZT7peSBe0e8ObjrodexrKYuTr-sh2fXh3wZVNhRZBu6s3ckxhQ4KTfJ2-Dskm160t5sTd7Xz3asW8uWAoWTH5fnMhdMu7rE9zhhjbCVBxFuFx82xH5rUxYCSWPPPx50tlKVP7nhhX3vxY"/>
+<img class="w-full h-full object-cover" data-alt="Interior view of a modern Mongolian beauty salon showing clean workstations and comfortable seating, lit by warm natural sunlight through large windows. Professional and welcoming vibe." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhols8BuYq68eJki-KWdueQed-5nB4gR-OXKi__nBkFdVDnGbdeaOvVenC53-4BAtDYmlIEybXqUEljPjgKX8qdajWLSM6TwJGUrB04WsEvnEd4yd7T1BRL2uQgyRmZawZfLsdXIFpnfyS3h7F7O64u-nWgS9BA1jyZFqAr-eDMzaCHhTCU-aitdGm-AbQfX1hFhZxcimKlZpX1L42bs311_zPN36Z66MxFUegEY0N6Fd1Tg985kYxXFvFzkFBzQifedU67dR0X2Y"/>
+</div>
+</div>
+<div class="lg:w-3/5 p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-primary">Алунгоо Гоо Сайхны Салон</h3>
+<div class="flex items-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md ml-1">4.9 (120)</span>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="pulse-dot"></span>
+<span class="text-tertiary font-label-md text-label-md">Одоо нээлттэй</span>
+<span class="text-outline mx-2">•</span>
+<span class="text-body-md text-on-surface-variant">3-р баг, Залуучуудын өргөн чөлөө</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-caption">Үс засалт</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-caption">Нүүр будалт</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-caption">Маникюр</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-caption">Сормуус</span>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant pt-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">call</span>
+<span class="font-label-md text-label-md">9900-XXXX</span>
+</div>
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded-lg font-label-md text-label-md hover:opacity-90 transition-all">Цаг авах</button>
+</div>
+</div>
+</article>
+<!-- Basic Listing 1 -->
+<article class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-outline-variant hover:border-primary transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md mb-1">Мөнгөн Үсчин</h3>
+<div class="flex items-center gap-2 mb-3">
+<span class="bg-outline text-white w-2 h-2 rounded-full"></span>
+<span class="text-on-surface-variant font-label-md text-label-md">Хаалттай (09:00 нээгдэнэ)</span>
+<span class="text-outline mx-2">•</span>
+<span class="text-body-md text-on-surface-variant">2-р баг, Төв гудамж</span>
+</div>
+<p class="text-body-md text-on-surface-variant">Үйлчилгээ: Эрэгтэй, эмэгтэй үс засалт, хими.</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right hidden md:block">
+<p class="font-label-md text-label-md">8811-XXXX</p>
+<p class="text-caption text-outline">Утасаар холбогдох</p>
+</div>
+<button class="border border-primary text-primary px-6 py-2 rounded-lg font-label-md text-label-md hover:bg-primary-fixed transition-colors">Дэлгэрэнгүй</button>
+</div>
+</article>
+<!-- Premium Listing 2 -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden premium-border shadow-md flex flex-col lg:flex-row h-full group">
+<div class="lg:w-2/5 relative">
+<div class="absolute top-3 left-3 z-10 bg-secondary text-on-secondary px-3 py-1 rounded-full flex items-center gap-1 font-label-md text-caption">
+<span class="material-symbols-outlined text-[14px]">star</span>
+                                PREMIUM
+                            </div>
+<div class="grid grid-cols-2 grid-rows-2 h-full gap-1">
+<img class="row-span-2 w-full h-full object-cover" data-alt="A close-up of a high-end spa and massage service, featuring smooth river stones, essential oils, and fresh white towels in a tranquil, dimly lit environment. Soft golden lighting accents the serene mood. The aesthetic is clean, professional, and reliable, suitable for a premier Mongolian city guide." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDdSEFbB2Lnc7ArKOYm4PG6-iCQJILyjAi1s1dJzcGezs1vinds4c1SqAW7J3KXKSO0Ur5kNw_nGfSXmJk72ra8wcG5w0FsxOgpZqzgAlbggr_VYhLNQYun28RxXQPynUjiNiXx1hIzFdwHWcn96YUeh7iWqEHwnj6BLWA1bU2zKDon5PFVxxzt7ywlsiOFfZCpsxDv0-xNX9UQUAlEnpeHLH7qd4g6lHwr2xbICm0Ppg4Qfx4sWCPKwU3Ho4zDTSrWZXHGxFn2HWk"/>
+<img class="w-full h-full object-cover" data-alt="Detail shot of professional skincare therapy using advanced tools and high-quality creams in a modern clinical setting. Bright, sterile, and trustworthy visual style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBVe_jqWx9htnYsApbTq09DDZpQoAVcVHKdGAek1Ckoh6spqhuiDphsTHMhSJrACI-EkF4iX3T5Ji6PR0Wc9kcDSt3TWaJTZRt0__AAlmpoy-FKuqZLo1z3fZqr6gEEQoggH094x07L0V1aA2TjH1FCIXt9fanXufAq0RvjIz85N_2oTxiwZ21g5vjMQuesnDO-pvKM96qZ-CvMPI2pocRL44CqiZgk8flhzNfS4S78VKpwpK1CiIsDZJ5CjBSiYDtOH9Y9Ybyup8"/>
+<img class="w-full h-full object-cover" data-alt="Close-up of a stylist working on a complex hair coloring process in a brightly lit studio, showing precise technique and professional hair products. Vibrant and modern aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1oUNZUYeqOaIw4VRgC2PccOeCQX6ePIKHtbLUn0LwuYVG9-OcBOTzjK1WZqzj1J7tJBAfAzmij4NRD3YcTIRlNk4E5pb6GcEVfrfGWSu7LzEBZUipwWHqR71zX1CeGPZ0bMPypUIxJiK7IcgTATThzWHNiD-ELupjsRrRa1tOoFC7LMDBSoJ3S2sU_ihrnFcBXrb51x1AmGW8cTpsxG7RbSt_Dr0zeDN1alqZCBRw9NJEUkda-bV-qu7OOvVKMng8LNpzliA2yQI"/>
+</div>
+</div>
+<div class="lg:w-3/5 p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-primary">Оргил Салон &amp; Спа</h3>
+<div class="flex items-center text-secondary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-md text-label-md ml-1">4.7 (85)</span>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-4">
+<span class="pulse-dot"></span>
+<span class="text-tertiary font-label-md text-label-md">Одоо нээлттэй</span>
+<span class="text-outline mx-2">•</span>
+<span class="text-body-md text-on-surface-variant">4-р баг, Орон сууцны хороолол</span>
+</div>
+<div class="flex flex-wrap gap-2 mb-6">
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-caption">Спа</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-caption">Иллэг</span>
+<span class="bg-surface-container-high px-3 py-1 rounded-full text-caption">Үс засалт</span>
+</div>
+</div>
+<div class="flex items-center justify-between border-t border-outline-variant pt-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">call</span>
+<span class="font-label-md text-label-md">9911-XXXX</span>
+</div>
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded-lg font-label-md text-label-md hover:opacity-90 transition-all">Цаг авах</button>
+</div>
+</div>
+</article>
+<!-- Basic Listing 2 -->
+<article class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-outline-variant hover:border-primary transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md mb-1">Ганган Үсчин</h3>
+<div class="flex items-center gap-2 mb-3">
+<span class="bg-tertiary text-white w-2 h-2 rounded-full"></span>
+<span class="text-on-surface-variant font-label-md text-label-md">Нээлттэй</span>
+<span class="text-outline mx-2">•</span>
+<span class="text-body-md text-on-surface-variant">3-р баг, Захын урд</span>
+</div>
+<p class="text-body-md text-on-surface-variant">Үйлчилгээ: Эрэгтэй үс засалт, сахал засалт.</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-right hidden md:block">
+<p class="font-label-md text-label-md">8811-XXXX</p>
+<p class="text-caption text-outline">Утасаар холбогдох</p>
+</div>
+<button class="border border-primary text-primary px-6 py-2 rounded-lg font-label-md text-label-md hover:bg-primary-fixed transition-colors">Дэлгэрэнгүй</button>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<div class="flex justify-center items-center gap-4 mt-stack-lg">
+<button class="p-2 rounded-full border border-outline hover:bg-surface-container-high disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<span class="font-label-md text-label-md text-primary">Хуудас 1 / 3</span>
+<button class="p-2 rounded-full border border-outline hover:bg-surface-container-high">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant mt-stack-lg">
+<div class="w-full py-stack-lg px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-start gap-8">
+<div class="space-y-4 max-w-sm">
+<span class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed-dim">Sainshand Service Guide</span>
+<p class="font-body-md text-body-md text-on-surface-variant opacity-80">Сайншанд хотын бүх төрлийн үйлчилгээний нэгдсэн хөтөч. Найдвартай, нээлттэй, хамтын нийгэмлэг.</p>
+<p class="font-caption text-caption text-on-surface-variant">© 2024 Sainshand Service Guide. Reliable, Welcoming, and Communitarian.</p>
+</div>
+<div class="grid grid-cols-2 gap-x-16 gap-y-4">
+<div class="flex flex-col gap-2">
+<h5 class="font-label-md text-label-md text-primary">Цэс</h5>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline" href="#">About</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline" href="#">Contact</a>
+</div>
+<div class="flex flex-col gap-2">
+<h5 class="font-label-md text-label-md text-primary">Бусад</h5>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline" href="#">Terms</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary underline" href="#">Pricing</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+        // Simple filter interaction logic
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+        checkboxes.forEach(box => {
+            box.addEventListener('change', (e) => {
+                if(e.target.checked) {
+                    console.log('Filtering applied');
+                    // In a real app, this would trigger an API call or list refresh
+                }
+            });
+        });
+    </script>
+</body></html>

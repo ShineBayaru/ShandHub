@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="mn"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sakura Beauty Salon | Sainshand Service Guide</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f0f4f8",
+                    "primary-fixed": "#dae2ff",
+                    "surface-dim": "#d6dade",
+                    "on-error-container": "#93000a",
+                    "inverse-on-surface": "#edf1f5",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#006a2d",
+                    "on-tertiary-fixed-variant": "#005321",
+                    "surface-container-high": "#e4e9ed",
+                    "on-error": "#ffffff",
+                    "surface-tint": "#0c56d0",
+                    "surface-variant": "#dfe3e7",
+                    "on-secondary-fixed": "#241a00",
+                    "secondary-fixed-dim": "#e9c349",
+                    "secondary-container": "#fed65b",
+                    "secondary-fixed": "#ffe088",
+                    "on-primary": "#ffffff",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "tertiary-fixed-dim": "#4ae176",
+                    "inverse-primary": "#b2c5ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#5aef82",
+                    "on-primary-fixed-variant": "#0040a2",
+                    "outline-variant": "#c3c6d6",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#001848",
+                    "surface-container": "#eaeef2",
+                    "tertiary-fixed": "#6bff8f",
+                    "primary-container": "#0052cc",
+                    "primary": "#003d9b",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed-variant": "#574500",
+                    "on-primary-container": "#c4d2ff",
+                    "tertiary": "#004f20",
+                    "secondary": "#735c00",
+                    "surface-bright": "#f6fafe",
+                    "inverse-surface": "#2c3134",
+                    "background": "#f6fafe",
+                    "on-surface": "#171c1f",
+                    "on-secondary": "#ffffff",
+                    "outline": "#737685",
+                    "surface-container-highest": "#dfe3e7",
+                    "surface": "#f6fafe",
+                    "on-surface-variant": "#434654",
+                    "on-secondary-container": "#745c00",
+                    "on-tertiary-fixed": "#002109",
+                    "on-background": "#171c1f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "24px",
+                    "margin-desktop": "40px",
+                    "stack-sm": "12px",
+                    "stack-lg": "48px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "container-max": "1200px",
+                    "margin-mobile": "16px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "caption": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .premium-border {
+            border: 1.5px solid #fed65b;
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md">
+<!-- TopNavBar -->
+<header class="docked full-width top-0 z-50 shadow-sm dark:shadow-none bg-surface dark:bg-inverse-surface">
+<div class="flex justify-between items-center w-full px-margin-desktop max-w-container-max mx-auto h-20">
+<div class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed-dim">
+                Sainshand Service Guide
+            </div>
+<nav class="hidden md:flex gap-8 items-center">
+<a class="font-label-md text-label-md text-primary dark:text-primary-fixed-dim border-b-2 border-primary pb-1" href="#">Categories</a>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md hover:opacity-90 transition-all active:scale-95">Add Business</button>
+<button class="text-on-surface-variant font-label-md hover:text-primary transition-colors">Login</button>
+</nav>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="pt-8 pb-stack-lg px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+<!-- Breadcrumb -->
+<nav class="flex items-center gap-2 mb-6 text-on-surface-variant font-caption">
+<a class="hover:text-primary" href="#">Home</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="hover:text-primary" href="#">Beauty &amp; Wellness</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-primary font-bold">Sakura Beauty Salon</span>
+</nav>
+<!-- Business Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-stack-md">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<span class="flex items-center gap-1 text-tertiary font-label-md text-[12px]">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim animate-pulse"></span>
+                        Currently Open
+                    </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg md:text-display-lg text-on-surface flex items-center gap-2">
+                    Sakura Beauty Salon
+                    
+</h1>
+<p class="text-on-surface-variant font-body-md mt-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">location_on</span>
+                    Сайншанд, 3-р баг, төв замын хажууд
+                </p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 bg-secondary text-on-secondary px-6 py-3 rounded-xl font-label-md hover:shadow-lg transition-all active:scale-95">
+<span class="material-symbols-outlined">call</span>
+                    Call Now
+                </button>
+<button class="flex items-center justify-center w-12 h-12 rounded-xl border border-outline hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">share</span>
+</button>
+</div>
+</div>
+<!-- Image Gallery Bento Grid -->
+<div class="w-full h-48 bg-surface-container flex flex-col items-center justify-center rounded-xl border border-dashed border-outline-variant mb-stack-lg px-4 text-center"><span class="material-symbols-outlined text-on-surface-variant mb-2">lock</span><p class="text-on-surface-variant font-label-md">Зураг болон дэлгэрэнгүй мэдээлэл зөвхөн Premium гишүүдэд харагдана.</p></div>
+<!-- Main Content Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Left: Business Info & Services -->
+<div class="lg:col-span-2 space-y-stack-md">
+<!-- Services Bento -->
+<!-- About & Features -->
+<div class="bg-surface-container-high p-6 rounded-xl border border-primary/20 flex flex-col md:flex-row items-center justify-between gap-4"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary">info</span><p class="text-on-surface font-body-md">Энэхүү байгууллага Premium эрхтэй юу? Мэдээллээ бүрэн оруулах бол энд дарна уу.</p></div><button class="bg-primary text-on-primary px-6 py-2 rounded-lg font-label-md whitespace-nowrap hover:opacity-90 transition-all">Дэлгэрэнгүй</button></div></div>
+<!-- Right Sidebar: Schedule & Contact -->
+<div class="space-y-gutter">
+<!-- Contact Card -->
+<section class="bg-primary text-on-primary p-stack-md rounded-xl shadow-lg relative overflow-hidden">
+<div class="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+<h3 class="font-headline-md mb-6 relative z-10">Холбоо барих</h3>
+<div class="space-y-4 relative z-10">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined">call</span>
+</div>
+<div>
+<p class="font-caption opacity-80">Утасны дугаар</p>
+<p class="font-bold text-lg">99xxxxxx</p>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+<span class="material-symbols-outlined">face_nod</span>
+</div>
+<div>
+<p class="font-caption opacity-80">Facebook</p>
+<a class="font-bold text-lg hover:underline decoration-white/50" href="#">Sakura Beauty Salon</a>
+</div>
+</div>
+<button class="w-full bg-white text-primary py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-opacity-90 transition-all active:scale-95">
+<span class="material-symbols-outlined">send</span>
+                            Message Send
+                        </button>
+</div>
+</section>
+<!-- Schedule Card -->
+<section class="bg-surface-container-lowest p-stack-md rounded-xl shadow-sm border border-outline-variant">
+<h3 class="font-label-md text-label-md mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">schedule</span>
+                        Ажиллах цагийн хуваарь
+                    </h3>
+<div class="space-y-3">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="text-on-surface font-body-md">Даваа - Баасан</span>
+<span class="font-bold">10:00 – 20:00</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="text-on-surface font-body-md">Бямба</span>
+<span class="font-bold">11:00 – 19:00</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="text-on-surface font-body-md">Ням</span>
+<span class="text-error font-bold">Амарна</span>
+</div>
+</div>
+</section>
+<!-- Map Placeholder -->
+<section class="bg-surface-container-lowest p-2 rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+<div class="h-48 bg-surface-container-high rounded-lg relative flex items-center justify-center group cursor-pointer overflow-hidden">
+<img class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-500" data-alt="A stylized minimalist map representation showing a specific location marker in the city of Sainshand. The map design is modern and clean, using a palette of soft grays and Primary Blue for the location pinpoint. The background features a subtle grid pattern to maintain a professional corporate digital layout." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmkN6sOlKQQMvGATGcy_2ipdi85x_LztFCnEnMHoiySJzWIY2cwtyxe-wE0FeIC_2BeHjKezePVdcihAwqPcBHyremQoH2atjU-TOcgNVK05MLP5Yj4T7_Rd_sOGJgMc5ECYtHSr0ZHbuY5rKAEMrNSmqqljkBeCUwgKkGsujzOOUiebczZraHpLhEB4xUlQu3Qu_bSvfk6sOYAwTWQbqMsi0hHz_6Aqwj9Z3Dj9xRuC6DfKWCOAH3nkgUi_5TiNlk_XrYtKiWC5Q"/>
+<div class="relative z-10 flex flex-col items-center gap-2">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">location_on</span>
+<span class="bg-white/90 px-4 py-2 rounded-full font-label-md text-on-surface text-[12px] shadow-sm">View on Map</span>
+</div>
+<div class="absolute bottom-2 left-2 right-2 bg-white/90 p-2 rounded-md font-caption text-on-surface-variant text-[10px]">
+                            Сайншанд, 3-р баг, төв замын хажууд
+                        </div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-inverse-surface border-t border-outline-variant">
+<div class="w-full py-stack-lg px-margin-desktop max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-start gap-8">
+<div class="space-y-4">
+<div class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed-dim">Sainshand Service Guide</div>
+<p class="max-w-xs font-body-md text-on-surface-variant">Your reliable companion for discovering the best services in Sainshand city.</p>
+</div>
+<div class="grid grid-cols-2 gap-x-12 gap-y-4">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Pricing</a>
+</div>
+</div>
+<div class="w-full py-6 px-margin-desktop max-w-container-max mx-auto border-t border-outline-variant">
+<p class="font-caption text-on-surface-variant">© 2024 Sainshand Service Guide. Reliable, Welcoming, and Communitarian.</p>
+</div>
+</footer>
+<script>
+        // Micro-interaction for gallery images
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('mouseenter', function() {
+                this.parentElement.style.zIndex = "10";
+            });
+            img.addEventListener('mouseleave', function() {
+                this.parentElement.style.zIndex = "1";
+            });
+        });
+
+        // Simple button active effect enhancement
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+        });
+    </script>
+</body></html>
