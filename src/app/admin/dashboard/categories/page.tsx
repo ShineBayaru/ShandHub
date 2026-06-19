@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
-import { Plus, Trash2, Edit } from "lucide-react";
+import { Plus, Trash2, Edit, X } from "lucide-react";
 
 type Category = {
   id: string;
@@ -83,97 +83,115 @@ export default function CategoriesPage() {
   };
 
   return (
-    <div>
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold">Ангилал</h1>
+    <div className="space-y-6">
+      {/* Page Header */}
+      <div className="flex justify-between items-center flex-wrap gap-4">
+        <div>
+          <h1 className="text-2xl font-black text-slate-900 tracking-tight">Ангилал удирдах</h1>
+          <p className="text-xs font-semibold text-slate-400 mt-1 uppercase tracking-widest">Бизнесийн ангиллуудын бүртгэл</p>
+        </div>
         <button 
           onClick={() => {
             setEditingId(null);
             setFormData({ name: "", slug: "", icon: "" });
             setIsAdding(!isAdding);
           }}
-          className="bg-primary text-white px-4 py-2 rounded flex items-center gap-2 hover:bg-blue-600"
+          className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 h-11 rounded-xl flex items-center justify-center gap-2 text-xs font-bold shadow-sm transition active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
         >
-          <Plus size={20} />
+          <Plus size={16} />
           Шинэ ангилал
         </button>
       </div>
 
+      {/* Adding / Editing Form Box */}
       {isAdding && (
-        <form onSubmit={handleSubmit} className="bg-white p-6 rounded-lg shadow-sm mb-6 border">
-          <h2 className="text-lg font-bold mb-4">{editingId ? "Ангилал засах" : "Ангилал нэмэх"}</h2>
+        <form onSubmit={handleSubmit} className="bg-white p-6 rounded-3xl border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.015)] space-y-4 max-w-3xl animate-fadeIn">
+          <div className="flex justify-between items-center border-b border-slate-100 pb-3">
+            <h2 className="text-md font-bold text-slate-900">{editingId ? "Ангилал засах" : "Ангилал нэмэх"}</h2>
+            <button type="button" onClick={handleCancel} className="text-slate-400 hover:text-slate-600">
+              <X size={18} />
+            </button>
+          </div>
+          
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Нэр</label>
+              <label className="block text-xs font-bold text-slate-500 mb-1.5 uppercase tracking-wider">Нэр *</label>
               <input 
                 required
                 type="text" 
-                className="w-full border p-2 rounded" 
+                className="w-full bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600/30" 
                 value={formData.name}
                 onChange={(e) => setFormData({...formData, name: e.target.value, slug: e.target.value.toLowerCase()})}
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Slug (URL)</label>
+              <label className="block text-xs font-bold text-slate-500 mb-1.5 uppercase tracking-wider">Slug (URL) *</label>
               <input 
                 required
                 type="text" 
-                className="w-full border p-2 rounded" 
+                className="w-full bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600/30" 
                 value={formData.slug}
                 onChange={(e) => setFormData({...formData, slug: e.target.value})}
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">Icon (Emoji эсвэл нэр)</label>
+              <label className="block text-xs font-bold text-slate-500 mb-1.5 uppercase tracking-wider">Icon (Emoji эсвэл нэр)</label>
               <input 
                 type="text" 
-                className="w-full border p-2 rounded" 
+                className="w-full bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-600/30" 
                 value={formData.icon}
                 onChange={(e) => setFormData({...formData, icon: e.target.value})}
+                placeholder="🍽️"
               />
             </div>
           </div>
-          <div className="mt-4 flex gap-2">
-            <button type="submit" className="bg-primary text-white px-4 py-2 rounded">{editingId ? "Шинэчлэх" : "Хадгалах"}</button>
-            <button type="button" onClick={handleCancel} className="bg-gray-200 px-4 py-2 rounded">Цуцлах</button>
+          
+          <div className="pt-2 flex gap-2 justify-end">
+            <button type="button" onClick={handleCancel} className="bg-slate-100 hover:bg-slate-200 text-slate-700 px-5 h-10 rounded-xl text-xs font-bold transition">Цуцлах</button>
+            <button type="submit" className="bg-slate-900 hover:bg-slate-800 text-white px-5 h-10 rounded-xl text-xs font-bold transition">{editingId ? "Шинэчлэх" : "Хадгалах"}</button>
           </div>
         </form>
       )}
 
-      <div className="bg-white rounded-lg shadow-sm border overflow-hidden">
-        <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50">
-            <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Icon</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Нэр</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Slug</th>
-              <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Үйлдэл</th>
-            </tr>
-          </thead>
-          <tbody className="bg-white divide-y divide-gray-200">
-            {loading ? (
-              <tr><td colSpan={4} className="px-6 py-4 text-center">Уншиж байна...</td></tr>
-            ) : categories.length === 0 ? (
-              <tr><td colSpan={4} className="px-6 py-4 text-center">Ангилал алга байна</td></tr>
-            ) : (
-              categories.map((cat) => (
-                <tr key={cat.id}>
-                  <td className="px-6 py-4 whitespace-nowrap text-xl">{cat.icon}</td>
-                  <td className="px-6 py-4 whitespace-nowrap font-medium">{cat.name}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-gray-500">{cat.slug}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                    <button onClick={() => handleEdit(cat)} className="text-blue-600 hover:text-blue-900 ml-4">
-                      <Edit size={18} />
-                    </button>
-                    <button onClick={() => handleDelete(cat.id)} className="text-red-600 hover:text-red-900 ml-4">
-                      <Trash2 size={18} />
-                    </button>
-                  </td>
-                </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+      {/* Table List View */}
+      <div className="bg-white rounded-3xl border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.015)] overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="min-w-full divide-y divide-slate-100">
+            <thead className="bg-slate-50/70">
+              <tr>
+                <th className="px-6 py-4 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">Icon</th>
+                <th className="px-6 py-4 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">Нэр</th>
+                <th className="px-6 py-4 text-left text-[10px] font-black text-slate-400 uppercase tracking-widest">Slug</th>
+                <th className="px-6 py-4 text-right text-[10px] font-black text-slate-400 uppercase tracking-widest">Үйлдэл</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 bg-white">
+              {loading ? (
+                <tr><td colSpan={4} className="px-6 py-8 text-center text-sm font-semibold text-slate-400">Уншиж байна...</td></tr>
+              ) : categories.length === 0 ? (
+                <tr><td colSpan={4} className="px-6 py-8 text-center text-sm font-semibold text-slate-400">Ангилал бүртгэгдээгүй байна.</td></tr>
+              ) : (
+                categories.map((cat) => (
+                  <tr key={cat.id} className="hover:bg-slate-50/30 transition-colors">
+                    <td className="px-6 py-4 whitespace-nowrap text-xl">{cat.icon}</td>
+                    <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-slate-900">{cat.name}</td>
+                    <td className="px-6 py-4 whitespace-nowrap text-xs font-semibold text-slate-400">{cat.slug}</td>
+                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm">
+                      <div className="flex justify-end gap-2.5">
+                        <button onClick={() => handleEdit(cat)} className="w-9 h-9 rounded-xl border border-slate-100 flex items-center justify-center text-indigo-600 hover:bg-indigo-50/50 hover:border-indigo-100 transition shadow-sm" aria-label="Засах">
+                          <Edit size={14} />
+                        </button>
+                        <button onClick={() => handleDelete(cat.id)} className="w-9 h-9 rounded-xl border border-slate-100 flex items-center justify-center text-red-600 hover:bg-red-50/50 hover:border-red-100 transition shadow-sm" aria-label="Устгах">
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   );

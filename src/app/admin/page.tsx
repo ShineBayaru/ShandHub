@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 export default function AdminLogin() {
   const [email, setEmail] = useState("");
@@ -30,47 +31,56 @@ export default function AdminLogin() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-lg shadow">
-        <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-            ShandHub Admin
-          </h2>
-          <p className="mt-2 text-center text-sm text-gray-600">
+    <div className="min-h-screen bg-slate-50/50 flex items-center justify-center p-4 relative overflow-hidden font-sans antialiased">
+      {/* Glow Decor Blobs */}
+      <div className="absolute top-[-200px] left-[-100px] w-[500px] h-[500px] bg-indigo-500/10 blur-[130px] rounded-full pointer-events-none"></div>
+      <div className="absolute bottom-[-200px] right-[-100px] w-[500px] h-[500px] bg-violet-500/10 blur-[130px] rounded-full pointer-events-none"></div>
+
+      <div className="max-w-md w-full bg-white rounded-3xl p-8 border border-slate-100 shadow-[0_15px_50px_rgba(15,23,42,0.06)] relative z-10 space-y-6">
+        <div className="text-center">
+          <Link href="/" className="inline-flex items-center gap-2 text-2xl font-black text-slate-900 tracking-tight group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 rounded-lg">
+            <span className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-black text-lg transition-transform group-hover:rotate-6">S</span>
+            Shand<span className="gradient-text font-black">Hub</span>
+          </Link>
+          <h2 className="mt-4 text-lg font-bold text-slate-950 tracking-tight">Админ хэсэг</h2>
+          <p className="mt-1.5 text-[10px] font-black text-slate-400 uppercase tracking-widest">
             Зөвхөн админ нэвтрэх хэсэг
           </p>
         </div>
-        <form className="mt-8 space-y-6" onSubmit={handleLogin}>
-          <div className="rounded-md shadow-sm -space-y-px">
+
+        <form className="space-y-4" onSubmit={handleLogin}>
+          <div className="space-y-3.5">
             <div>
+              <label className="block text-xs font-bold text-slate-500 mb-1.5 uppercase tracking-wider">И-мэйл хаяг</label>
               <input
                 type="email"
                 required
-                className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-t-md focus:outline-none focus:ring-primary focus:border-primary focus:z-10 sm:text-sm"
-                placeholder="И-мэйл хаяг"
+                className="w-full bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600/30 focus:border-indigo-600 transition"
+                placeholder="admin@shandhub.mn"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
             </div>
             <div>
+              <label className="block text-xs font-bold text-slate-500 mb-1.5 uppercase tracking-wider">Нууц үг</label>
               <input
                 type="password"
                 required
-                className="appearance-none rounded-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-b-md focus:outline-none focus:ring-primary focus:border-primary focus:z-10 sm:text-sm"
-                placeholder="Нууц үг"
+                className="w-full bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-600/30 focus:border-indigo-600 transition"
+                placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
             </div>
           </div>
 
-          {error && <div className="text-red-500 text-sm text-center">{error}</div>}
+          {error && <div className="text-red-500 text-xs font-bold text-center bg-red-50 p-3 rounded-xl border border-red-100">⚠️ {error}</div>}
 
-          <div>
+          <div className="pt-2">
             <button
               type="submit"
               disabled={loading}
-              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-primary hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary disabled:opacity-50"
+              className="w-full bg-slate-900 hover:bg-slate-800 text-white py-3.5 px-4 rounded-xl text-sm font-bold shadow-sm transition active:scale-[0.98] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
             >
               {loading ? "Нэвтэрч байна..." : "Нэвтрэх"}
             </button>
