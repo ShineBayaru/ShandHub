@@ -203,6 +203,68 @@ async function seed() {
     if (postError) throw postError;
     console.log(`Successfully seeded ${insertedPosts.length} posts.`);
 
+    // 5. Seed Transit Schedules
+    const transitToSeed = [
+      { transit_type: "train", route_name: "Улаанбаатар - Сайншанд", schedule_number: "№286", departure_time: "09:20:00", arrival_time: "17:10:00", frequency: "Өдөр бүр", price: 18500, remarks: "Суудлын вагон" },
+      { transit_type: "train", route_name: "Сайншанд - Улаанбаатар", schedule_number: "№285", departure_time: "21:00:00", arrival_time: "06:00:00", frequency: "Өдөр бүр", price: 24000, remarks: "Купе, Плацкарт вагонтой" },
+      { transit_type: "train", route_name: "Улаанбаатар - Замын-Үүд (Сайншандаар дайрах)", schedule_number: "№34", departure_time: "16:50:00", arrival_time: "00:15:00", frequency: "Өдөр бүр", price: 22000, remarks: "Хурдан галт тэрэг" },
+      { transit_type: "train", route_name: "Сайншанд - Замын-Үүд", schedule_number: "№686", departure_time: "04:30:00", arrival_time: "08:20:00", frequency: "Өдөр бүр", price: 9500, remarks: "Нийтийн вагон" },
+      { transit_type: "bus", route_name: "Улаанбаатар - Сайншанд", schedule_number: "Автобус", departure_time: "08:00:00", arrival_time: "14:30:00", frequency: "Өдөр бүр", price: 25000, remarks: "Төв автовокзалаас гарна" },
+      { transit_type: "bus", route_name: "Сайншанд - Улаанбаатар", schedule_number: "Автобус", departure_time: "14:00:00", arrival_time: "20:30:00", frequency: "Өдөр бүр", price: 25000, remarks: "Сайншанд автовокзалаас гарна" }
+    ];
+
+    console.log("Seeding transit schedules...");
+    const { data: insertedTransit, error: transitError } = await supabase
+      .from("transit_schedules")
+      .upsert(transitToSeed)
+      .select();
+
+    if (transitError) {
+      console.warn("⚠️ Transit Seeding skipped (table might not exist):", transitError.message);
+    } else {
+      console.log(`Successfully seeded ${insertedTransit.length} transit schedules.`);
+    }
+
+    // 6. Seed Menu Items
+    const menuToSeed = [
+      {
+        business_id: bizMap["shand-asia-restaurant"],
+        name: "Ази комбо өдрийн хоол (Цуйван + Чинжүүтэй үхрийн мах + Шөл)",
+        price: 12000,
+        description: "Даваа-Баасан гарагт 12:00-15:00 хооронд үйлчилнэ. Сүүн цай дагалдана.",
+        image_url: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&auto=format&fit=crop&q=60",
+        is_today_special: true
+      },
+      {
+        business_id: bizMap["shand-asia-restaurant"],
+        name: "Монгол комбо өдрийн хоол (Борцтой шөл + Хуушуур)",
+        price: 10500,
+        description: "Уламжлалт аргаар бэлтгэсэн амтат монгол хоолны багц.",
+        image_url: "https://images.unsplash.com/photo-1552566626-52f8b828add9?w=500&auto=format&fit=crop&q=60",
+        is_today_special: false
+      },
+      {
+        business_id: bizMap["shand-grand-coffee"],
+        name: "Кофе ба Кекс Багц (Капучино + Шоколадтай кекс)",
+        price: 8500,
+        description: "Үдээс хойшхи цагт эрч хүч өгөх амтат багц.",
+        image_url: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&auto=format&fit=crop&q=60",
+        is_today_special: true
+      }
+    ];
+
+    console.log("Seeding menu items...");
+    const { data: insertedMenu, error: menuError } = await supabase
+      .from("menu_items")
+      .upsert(menuToSeed)
+      .select();
+
+    if (menuError) {
+      console.warn("⚠️ Menu Items Seeding skipped (table might not exist):", menuError.message);
+    } else {
+      console.log(`Successfully seeded ${insertedMenu.length} menu items.`);
+    }
+
     console.log("🎉 Database Seeding Completed Successfully! 🎉");
 
   } catch (err) {
@@ -211,3 +273,4 @@ async function seed() {
 }
 
 seed();
+

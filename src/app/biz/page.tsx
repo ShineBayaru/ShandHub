@@ -4,6 +4,7 @@ import { useEffect, useState, Suspense } from "react";
 import { supabase } from "@/lib/supabase";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
+import Header from "@/components/Header";
 
 function BizListContent() {
   const searchParams = useSearchParams();
@@ -15,23 +16,10 @@ function BizListContent() {
   const [loading, setLoading] = useState(true);
   const activeCategory = searchParams.get("category");
   const [liked, setLiked] = useState<string[]>([]);
-  const [scrolled, setScrolled] = useState(false);
   
   // Filtering states
   const [selectedBags, setSelectedBags] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState("likes"); // "likes" or "name" or "newest"
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   useEffect(() => {
     const savedLikes = localStorage.getItem("shandhub_likes");
@@ -154,56 +142,30 @@ function BizListContent() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50/50 text-slate-800 flex flex-col font-sans antialiased selection:bg-indigo-100">
+    <div className="min-h-screen bg-[#020617] text-slate-100 flex flex-col font-sans antialiased selection:bg-[#FF4D00] selection:text-white">
       {/* Navigation Header */}
-      <header className={`sticky top-0 z-50 transition-all duration-300 w-full ${scrolled ? "bg-[#0f0d0c]/95 backdrop-blur-md border-b border-orange-950/20 shadow-lg text-white" : "bg-[#0f0d0c] border-b border-orange-950/10 text-white"}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="h-20 flex items-center justify-between gap-4 md:gap-8">
-            <div className="flex items-center gap-8 md:gap-12 shrink-0">
-              <Link href="/" className="text-xl md:text-2xl font-black text-white tracking-tight flex items-center gap-2 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2 rounded-lg">
-                <span className="w-8 h-8 rounded-lg bg-orange-600 flex items-center justify-center text-white font-black text-lg transition-transform group-hover:rotate-6">S</span>
-                <span>Shand<span className="text-white font-black">Hub</span></span>
-              </Link>
-              <div className="hidden md:flex gap-6 items-center">
-                <Link href="/biz" className={`text-sm font-bold hover:text-white transition-colors py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2 rounded-md ${!activeCategory ? "text-orange-500 font-extrabold" : "text-slate-300"}`}>
-                  Бүх бизнес
-                </Link>
-              </div>
-            </div>
-            
-            <div className="flex items-center gap-4 md:gap-6 justify-end flex-1">
-              <div className="flex items-center gap-3 shrink-0">
-                <Link href="/admin" className="hidden sm:inline-flex items-center bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs px-5 py-2.5 rounded-full transition-all text-center tracking-tight shadow-md hover:shadow-orange-600/20 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2">
-                  Бизнес нэмэх
-                </Link>
-                <Link href="/admin" className="text-slate-300 font-bold text-xs md:text-sm hover:text-white transition-colors px-3 py-2 border border-transparent hover:border-slate-800 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2">
-                  Нэвтрэх
-                </Link>
-              </div>
-            </div>
-          </nav>
-        </div>
-      </header>
+      <Header />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full z-10 relative">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full z-10 relative bg-[#020617]">
         {/* Glow Decor Blobs */}
         <div className="absolute top-[10%] left-[-200px] w-[600px] h-[600px] bg-indigo-500/5 blur-[120px] rounded-full pointer-events-none -z-10"></div>
+        <div className="absolute bottom-[20%] right-[-200px] w-[500px] h-[500px] bg-orange-500/5 blur-[120px] rounded-full pointer-events-none -z-10"></div>
 
         {/* Dynamic Category Ad Banner */}
-        <section className="relative w-full h-[240px] rounded-3xl overflow-hidden mb-8 shadow-sm shrink-0 border border-slate-100">
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-slate-950/40 to-transparent z-10 flex flex-col justify-center px-8 md:px-12">
-            <span className="text-emerald-400 font-black text-xs tracking-wider mb-2 uppercase">ОНЦЛОХ ҮЙЛЧИЛГЭЭ</span>
+        <section className="relative w-full h-[240px] rounded-3xl overflow-hidden mb-8 shadow-sm shrink-0 border border-white/5">
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/40 to-transparent z-10 flex flex-col justify-center px-8 md:px-12">
+            <span className="text-orange-500 font-black text-xs tracking-wider mb-2 uppercase">ОНЦЛОХ ҮЙЛЧИЛГЭЭ</span>
             <h1 className="text-white text-3xl leading-tight mb-5 font-black tracking-tight">
               Танд хамгийн ойр<br />
               {activeCategory ? getShortCategoryName(currentCategoryObj?.name) : "Байгууллагууд"}
             </h1>
-            <Link href="/admin" className="w-fit bg-white hover:bg-slate-50 text-slate-900 px-6 py-3 rounded-xl text-xs font-bold transition-all shadow-md active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2">
+            <Link href="/admin" className="w-fit bg-white hover:bg-[#FF4D00] hover:text-white text-slate-950 px-6 py-3 rounded-xl text-xs font-bold transition-all shadow-md active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2">
               Энд бизнесээ нэмэх
             </Link>
           </div>
           <img 
             className="absolute inset-0 w-full h-full object-cover" 
-            alt="Category banner image" 
+            alt="Category banner" 
             src={getBannerImage()}
           />
         </section>
@@ -212,7 +174,11 @@ function BizListContent() {
         <div className="flex gap-2 overflow-x-auto pb-3 mb-8 custom-scrollbar shrink-0">
           <button 
             onClick={() => handleCategoryChange(null)}
-            className={`whitespace-nowrap px-6 py-2.5 rounded-full text-xs font-bold transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 ${!activeCategory ? "bg-slate-900 text-white shadow-sm" : "bg-white text-slate-500 border border-slate-200/80 hover:bg-slate-50"}`}
+            className={`whitespace-nowrap px-6 py-2.5 rounded-full text-xs font-bold transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 ${
+              !activeCategory 
+                ? "bg-white text-[#101828]" 
+                : "bg-white/[0.18] text-white hover:bg-white hover:text-[#101828] border border-white/[0.28]"
+            }`}
           >
             Бүгд
           </button>
@@ -220,7 +186,11 @@ function BizListContent() {
             <button 
               key={cat.id}
               onClick={() => handleCategoryChange(cat.slug)}
-              className={`whitespace-nowrap px-6 py-2.5 rounded-full text-xs font-bold transition-all duration-300 cursor-pointer flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2 ${activeCategory === cat.slug ? "bg-slate-900 text-white shadow-sm" : "bg-white text-slate-500 border border-slate-200/80 hover:bg-slate-50"}`}
+              className={`whitespace-nowrap px-6 py-2.5 rounded-full text-xs font-bold transition-all duration-300 cursor-pointer flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2 ${
+                activeCategory === cat.slug 
+                  ? "bg-white text-[#101828]" 
+                  : "bg-white/[0.18] text-white hover:bg-white hover:text-[#101828] border border-white/[0.28]"
+              }`}
             >
               <span className="text-[14px]">{cat.icon}</span> {getShortCategoryName(cat.name)}
             </button>
@@ -230,22 +200,22 @@ function BizListContent() {
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Sidebar Filters */}
           <aside className="w-full lg:w-1/4 space-y-6 lg:sticky lg:top-24 h-fit shrink-0">
-            <div className="bg-white rounded-3xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.01)] border border-slate-100">
-              <h3 className="text-md font-bold mb-5 border-b border-slate-100 pb-3 text-slate-900 tracking-tight">Шүүлтүүр</h3>
+            <div className="bg-[#0b1026]/40 backdrop-blur-md rounded-3xl p-6 border border-white/5 shadow-2xl">
+              <h3 className="text-md font-bold mb-5 border-b border-white/5 pb-3 text-white tracking-tight">Шүүлтүүр</h3>
               
               {/* Location selection */}
               <div className="mb-5">
-                <label className="text-xs font-bold block mb-3 text-slate-900 uppercase tracking-widest">Байршил (Баг)</label>
+                <label className="text-xs font-bold block mb-3 text-slate-300 uppercase tracking-widest">Байршил (Баг)</label>
                 <div className="space-y-2.5">
                   {["1-р баг", "2-р баг", "3-р баг", "4-р баг", "5-р баг"].map((bag) => (
                     <label key={bag} className="flex items-center gap-3 cursor-pointer group">
                       <input 
                         type="checkbox" 
-                        className="rounded text-brand-primary focus:ring-brand-primary h-4.5 w-4.5 cursor-pointer border-slate-300"
+                        className="rounded text-[#FF4D00] focus:ring-[#FF4D00] h-4.5 w-4.5 cursor-pointer border-white/10 bg-white/5"
                         checked={selectedBags.includes(bag)}
                         onChange={() => toggleBag(bag)}
                       />
-                      <span className={`text-sm font-semibold transition-colors ${selectedBags.includes(bag) ? "font-bold text-brand-primary" : "text-slate-500 group-hover:text-slate-900"}`}>
+                      <span className={`text-sm font-semibold transition-colors ${selectedBags.includes(bag) ? "font-bold text-orange-500" : "text-slate-400 group-hover:text-white"}`}>
                         {bag}
                       </span>
                     </label>
@@ -254,10 +224,10 @@ function BizListContent() {
               </div>
 
               {/* Price range */}
-              <div className="mb-2 border-t border-slate-100 pt-5">
-                <label className="text-xs font-bold block mb-3 text-slate-900 uppercase tracking-widest">Үнийн дүн</label>
-                <input className="w-full accent-indigo-600 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded-lg" max="200000" min="10000" defaultValue="120000" step="5000" type="range" aria-label="Үнийн шүүлтүүр" />
-                <div className="flex justify-between text-[11px] font-bold mt-1 text-slate-400">
+              <div className="mb-2 border-t border-white/5 pt-5">
+                <label className="text-xs font-bold block mb-3 text-slate-300 uppercase tracking-widest">Үнийн дүн</label>
+                <input className="w-full accent-[#FF4D00] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-lg" max="200000" min="10000" defaultValue="120000" step="5000" type="range" aria-label="Үнийн шүүлтүүр" />
+                <div className="flex justify-between text-[11px] font-bold mt-1 text-slate-500">
                   <span>10,000₮</span>
                   <span>200,000₮+</span>
                 </div>
@@ -265,11 +235,11 @@ function BizListContent() {
             </div>
 
             {/* Banner Ad Widget */}
-            <div className="bg-white p-6 rounded-3xl border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.01)] relative overflow-hidden">
-              <div className="absolute right-[-20px] bottom-[-20px] w-28 h-28 bg-indigo-500/5 blur-2xl rounded-full"></div>
-              <h4 className="text-sm font-bold mb-2 text-slate-900 tracking-tight">Зар сурталчилгаа</h4>
+            <div className="bg-[#0b1026]/40 p-6 rounded-3xl border border-white/5 shadow-2xl relative overflow-hidden">
+              <div className="absolute right-[-20px] bottom-[-20px] w-28 h-28 bg-[#FF4D00]/5 blur-2xl rounded-full"></div>
+              <h4 className="text-sm font-bold mb-2 text-white tracking-tight">Зар сурталчилгаа</h4>
               <p className="text-xs font-semibold text-slate-400 mb-4 leading-relaxed">Та өөрийн бизнесийн мэдээллээ вэбийн тохиромжтой байршилд сурталчлах боломжтой.</p>
-              <Link href="/admin" className="w-full bg-slate-900 hover:bg-slate-800 text-white py-2.5 rounded-xl text-xs font-bold inline-block shadow-sm transition-all active:scale-95 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2">
+              <Link href="/admin" className="w-full bg-white hover:bg-[#FF4D00] text-slate-950 hover:text-white py-2.5 rounded-xl text-xs font-bold inline-block shadow-sm transition-all active:scale-95 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2">
                 Холбоо барих
               </Link>
             </div>
@@ -278,28 +248,28 @@ function BizListContent() {
           {/* Results List */}
           <div className="w-full lg:w-3/4">
             <div className="flex justify-between items-center mb-6 gap-4 flex-wrap">
-              <h2 className="text-2xl font-black text-slate-900 tracking-tight">
+              <h2 className="text-2xl font-black text-white tracking-tight">
                 {pageTitle} ({filteredBusinesses.length})
               </h2>
               <select 
-                className="border-none bg-transparent text-xs focus:ring-0 text-brand-primary py-2 px-3 rounded-lg cursor-pointer font-bold border border-slate-100 hover:bg-white transition-colors focus-visible:ring-2 focus-visible:ring-indigo-600"
+                className="border-none bg-[#0b1026]/40 text-xs focus:ring-0 text-slate-200 py-2 px-3 rounded-lg cursor-pointer font-bold border border-white/5 hover:bg-white/5 transition-colors focus-visible:ring-2 focus-visible:ring-orange-500"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                aria-label="Эрэмбэлэх төрөл"
+                aria-label="Эрэмбэлэх"
               >
-                <option value="likes">Онцлох (Үнэлгээгээр)</option>
-                <option value="name">Нэрээр (А-Я)</option>
-                <option value="newest">Шинэ нь эхэндээ</option>
+                <option value="likes" className="bg-[#020617] text-white">Онцлох (Үнэлгээгээр)</option>
+                <option value="name" className="bg-[#020617] text-white">Нэрээр (А-Я)</option>
+                <option value="newest" className="bg-[#020617] text-white">Шинэ нь эхэндээ</option>
               </select>
             </div>
 
             {loading ? (
-              <div className="flex items-center justify-center py-24 text-slate-500 font-bold gap-2">
+              <div className="flex items-center justify-center py-24 text-slate-400 font-bold gap-2">
                 <span className="pulse-online"></span>
                 Уншиж байна...
               </div>
             ) : filteredBusinesses.length === 0 ? (
-              <div className="text-center py-20 bg-white rounded-3xl border border-slate-100 text-slate-400 font-medium shadow-sm max-w-xl mx-auto">
+              <div className="text-center py-20 bg-[#0b1026]/20 rounded-3xl border border-white/5 text-slate-400 font-medium shadow-sm max-w-xl mx-auto">
                 📌 Хайлтын илэрцэд таарах байгууллага олдсонгүй.
               </div>
             ) : (
@@ -317,10 +287,10 @@ function BizListContent() {
                     }
                     
                     return (
-                      <article key={biz.id} className="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.01)] hover:shadow-[0_20px_50px_rgba(99,102,241,0.05)] hover:-translate-y-1 transition-all duration-400 flex flex-col md:flex-row h-full group">
+                      <article key={biz.id} className="bg-[#0b1026]/40 backdrop-blur-md rounded-3xl overflow-hidden border border-white/5 hover:border-white/10 transition-all duration-400 flex flex-col md:flex-row h-full group">
                         {/* Image Bento Area */}
                         <div className="w-full md:w-2/5 relative shrink-0 min-h-[220px] md:min-h-full">
-                          <div className="absolute top-4 left-4 z-10 bg-slate-900 text-white px-3 py-1 rounded-full flex items-center gap-1 text-[9px] font-black tracking-widest uppercase shadow-sm">
+                          <div className="absolute top-4 left-4 z-10 bg-slate-950 text-white px-3 py-1 rounded-full flex items-center gap-1 text-[9px] font-black tracking-widest uppercase shadow-sm">
                             <span className="material-symbols-outlined text-[12px] text-amber-400" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
                             PREMIUM
                           </div>
@@ -328,8 +298,8 @@ function BizListContent() {
                           {/* Heart Icon Toggle */}
                           <button 
                             onClick={(e) => handleLike(e, biz.id)}
-                            className="absolute top-4 right-4 bg-white/90 text-brand-primary w-11 h-11 rounded-full flex items-center justify-center hover:bg-white hover:scale-110 active:scale-95 transition shadow-sm cursor-pointer z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
-                            aria-label={liked.includes(biz.id) ? "Сонгосон дуртай жагсаалтаас хасах" : "Дуртай жагсаалтад нэмэх"}
+                            className="absolute top-4 right-4 bg-slate-950/60 text-[#FF4D00] border border-white/10 w-11 h-11 rounded-full flex items-center justify-center hover:bg-slate-900 hover:scale-110 active:scale-95 transition shadow-sm cursor-pointer z-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
+                            aria-label={liked.includes(biz.id) ? "Хасах" : "Нэмэх"}
                           >
                             <span className="material-symbols-outlined text-lg" style={{ fontVariationSettings: liked.includes(biz.id) ? "'FILL' 1" : "'FILL' 0" }}>
                               favorite
@@ -363,37 +333,37 @@ function BizListContent() {
                         <div className="w-full md:w-3/5 p-6 flex flex-col justify-between gap-6">
                           <div>
                             <div className="flex justify-between items-start gap-2">
-                              <h3 className="text-xl font-bold text-slate-900 group-hover:text-brand-primary transition-colors">
-                                <Link href={`/biz/${biz.slug}`} className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded-sm">
+                              <h3 className="text-xl font-bold text-white group-hover:text-orange-500 transition-colors">
+                                <Link href={`/biz/${biz.slug}`} className="focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-sm">
                                   {biz.name}
                                 </Link>
                               </h3>
                               <div className="flex items-center text-amber-500 shrink-0 font-bold text-sm">
                                 <span className="material-symbols-outlined text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
-                                <span className="ml-1">{biz.likes_count || 0}</span>
+                                <span className="ml-1 text-amber-400">{biz.likes_count || 0}</span>
                               </div>
                             </div>
                             
-                            <div className="flex items-center gap-2 mb-4 flex-wrap text-xs font-semibold text-slate-500">
+                            <div className="flex items-center gap-2 mb-4 flex-wrap text-xs font-semibold text-slate-400">
                               <span className="pulse-online"></span>
-                              <span className="text-emerald-600 font-bold">Нээлттэй</span>
-                              <span className="text-slate-300 mx-1">•</span>
+                              <span className="text-orange-500 font-bold">Нээлттэй</span>
+                              <span className="text-slate-700 mx-1">•</span>
                               <span className="line-clamp-1">{biz.address || "Сайншанд хот"}</span>
                             </div>
                             
                             <div className="flex flex-wrap gap-2">
-                              <span className="bg-slate-100 px-3 py-1 rounded-full text-[10px] text-slate-600 font-bold uppercase tracking-wider">
+                              <span className="bg-white/5 border border-white/10 px-3 py-1 rounded-full text-[10px] text-slate-350 font-bold uppercase tracking-wider">
                                 {getShortCategoryName(biz.categories?.name)}
                               </span>
                             </div>
                           </div>
 
-                          <div className="flex items-center justify-between border-t border-slate-100 pt-4 mt-auto">
-                            <div className="flex items-center gap-2 text-slate-700 text-xs font-bold">
-                              <span className="material-symbols-outlined text-indigo-500">call</span>
+                          <div className="flex items-center justify-between border-t border-white/5 pt-4 mt-auto">
+                            <div className="flex items-center gap-2 text-slate-300 text-xs font-bold">
+                              <span className="material-symbols-outlined text-orange-500 text-[18px]">call</span>
                               <span>{biz.phone || "-"}</span>
                             </div>
-                            <Link href={`/biz/${biz.slug}`} className="bg-slate-900 hover:bg-slate-800 text-white px-6 h-11 rounded-xl text-xs font-bold hover:opacity-90 transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 focus-visible:ring-offset-2">
+                            <Link href={`/biz/${biz.slug}`} className="bg-white hover:bg-[#FF4D00] text-slate-950 hover:text-white px-6 h-11 rounded-xl text-xs font-bold transition-all flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2">
                               Дэлгэрэнгүй харах
                             </Link>
                           </div>
@@ -402,30 +372,30 @@ function BizListContent() {
                     );
                   } else {
                     return (
-                      <article key={biz.id} className="bg-white rounded-3xl p-6 shadow-[0_8px_30px_rgb(0,0,0,0.005)] border border-slate-100 hover:border-slate-300 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4">
+                      <article key={biz.id} className="bg-[#0b1026]/20 backdrop-blur-md rounded-3xl p-6 border border-white/5 hover:border-[#FF4D00]/20 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div className="flex-1">
-                          <h3 className="text-lg font-bold text-slate-900">
-                            <Link href={`/biz/${biz.slug}`} className="hover:text-brand-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded-sm">
+                          <h3 className="text-lg font-bold text-white">
+                            <Link href={`/biz/${biz.slug}`} className="hover:text-[#FF4D00] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-sm">
                               {biz.name}
                             </Link>
                           </h3>
-                          <div className="flex items-center gap-2 mb-3 flex-wrap text-xs font-semibold text-slate-500">
-                            <span className="w-2.5 h-2.5 bg-slate-200 rounded-full"></span>
+                          <div className="flex items-center gap-2 mb-3 flex-wrap text-xs font-semibold text-slate-400">
+                            <span className="w-2.5 h-2.5 bg-white/10 rounded-full"></span>
                             <span>Бүртгэлтэй</span>
-                            <span className="text-slate-300 mx-1">•</span>
+                            <span className="text-slate-700 mx-1">•</span>
                             <span>{biz.address || "Сайншанд хот"}</span>
                           </div>
-                          <p className="text-xs font-bold text-indigo-600/80 uppercase tracking-wider">Ангилал: {getShortCategoryName(biz.categories?.name)}</p>
+                          <p className="text-xs font-bold text-orange-500/80 uppercase tracking-wider">Ангилал: {getShortCategoryName(biz.categories?.name)}</p>
                         </div>
                         
                         <div className="flex items-center gap-4 shrink-0 justify-between md:justify-end">
                           {biz.phone && (
                             <div className="text-right hidden md:block">
-                              <p className="text-sm font-bold text-slate-900">{biz.phone}</p>
-                              <p className="text-[10px] font-bold text-slate-400 tracking-tight">Утасаар холбогдох</p>
+                              <p className="text-sm font-bold text-white">{biz.phone}</p>
+                              <p className="text-[10px] font-bold text-slate-500 tracking-tight">Утасаар холбогдох</p>
                             </div>
                           )}
-                          <Link href={`/biz/${biz.slug}`} className="border border-slate-200 text-slate-700 px-6 h-11 rounded-xl text-xs font-bold hover:bg-slate-50 transition-colors text-center flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2">
+                          <Link href={`/biz/${biz.slug}`} className="border border-white/10 text-slate-300 px-6 h-11 rounded-xl text-xs font-bold hover:bg-white/5 transition-colors text-center flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2">
                             Дэлгэрэнгүй
                           </Link>
                         </div>
@@ -487,7 +457,7 @@ function BizListContent() {
 
 export default function BizPage() {
   return (
-    <Suspense fallback={<div className="p-8 text-center font-bold text-slate-400">Уншиж байна...</div>}>
+    <Suspense fallback={<div className="p-8 text-center font-bold text-slate-400 bg-[#020617] min-h-screen">Уншиж байна...</div>}>
       <BizListContent />
     </Suspense>
   );
