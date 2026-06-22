@@ -69,3 +69,46 @@ CREATE POLICY "Posts are viewable by everyone" ON posts FOR SELECT USING (true);
 CREATE POLICY "Only authenticated users can insert posts" ON posts FOR INSERT WITH CHECK (auth.role() = 'authenticated');
 CREATE POLICY "Only authenticated users can update posts" ON posts FOR UPDATE USING (auth.role() = 'authenticated');
 CREATE POLICY "Only authenticated users can delete posts" ON posts FOR DELETE USING (auth.role() = 'authenticated');
+
+-- 4. Transit Schedules Table
+CREATE TABLE transit_schedules (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  transit_type VARCHAR(50) NOT NULL, -- 'train' or 'bus'
+  route_name VARCHAR(255) NOT NULL, -- e.g. 'Улаанбаатар - Сайншанд'
+  schedule_number VARCHAR(50), -- e.g. '№286'
+  departure_time TIME NOT NULL,
+  arrival_time TIME NOT NULL,
+  frequency VARCHAR(255) DEFAULT 'Өдөр бүр',
+  price INTEGER,
+  remarks TEXT,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+  updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- 5. Menu Items Table (for lunch menu comparisons)
+CREATE TABLE menu_items (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  business_id UUID REFERENCES businesses(id) ON DELETE CASCADE,
+  name VARCHAR(255) NOT NULL,
+  price INTEGER NOT NULL,
+  description TEXT,
+  image_url VARCHAR(255),
+  is_today_special BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+  updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
+-- RLS for Transit Schedules
+ALTER TABLE transit_schedules ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Transit schedules are viewable by everyone" ON transit_schedules FOR SELECT USING (true);
+CREATE POLICY "Only authenticated users can insert transit_schedules" ON transit_schedules FOR INSERT WITH CHECK (auth.role() = 'authenticated');
+CREATE POLICY "Only authenticated users can update transit_schedules" ON transit_schedules FOR UPDATE USING (auth.role() = 'authenticated');
+CREATE POLICY "Only authenticated users can delete transit_schedules" ON transit_schedules FOR DELETE USING (auth.role() = 'authenticated');
+
+-- RLS for Menu Items
+ALTER TABLE menu_items ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Menu items are viewable by everyone" ON menu_items FOR SELECT USING (true);
+CREATE POLICY "Only authenticated users can insert menu_items" ON menu_items FOR INSERT WITH CHECK (auth.role() = 'authenticated');
+CREATE POLICY "Only authenticated users can update menu_items" ON menu_items FOR UPDATE USING (auth.role() = 'authenticated');
+CREATE POLICY "Only authenticated users can delete menu_items" ON menu_items FOR DELETE USING (auth.role() = 'authenticated');
+

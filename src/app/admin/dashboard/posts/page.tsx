@@ -71,7 +71,7 @@ export default function PostsPage() {
     switch(type) {
       case 'deal': return 'bg-rose-50 text-rose-600 border border-rose-100';
       case 'job': return 'bg-indigo-50 text-indigo-600 border border-indigo-100';
-      case 'news': return 'bg-emerald-50 text-emerald-600 border border-emerald-100';
+      case 'news': return 'bg-sky-50 text-sky-600 border border-sky-100';
       case 'event': return 'bg-amber-50 text-amber-600 border border-amber-100';
       default: return 'bg-slate-50 text-slate-600 border border-slate-100';
     }

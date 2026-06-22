@@ -174,3 +174,40 @@ INSERT INTO posts (business_id, type, title, content, image_url) VALUES
   'Бид 18 цагийн турш хүйтэн усанд дусааж бэлтгэсэн, кофейны өндөр агууламжтай боловч ходоод цочроохгүй зөөлөн амттай шинэ Cold Brew кофогоо цэсэндээ нэмлээ. Та ирж сонирхоорой.', 
   'https://images.unsplash.com/photo-1541167760496-1628856ab772?w=800&auto=format&fit=crop&q=60'
 );
+
+-- 4. Seed Transit Schedules
+INSERT INTO transit_schedules (transit_type, route_name, schedule_number, departure_time, arrival_time, frequency, price, remarks) VALUES
+('train', 'Улаанбаатар - Сайншанд', '№286', '09:20:00', '17:10:00', 'Өдөр бүр', 18500, 'Суудлын вагон'),
+('train', 'Сайншанд - Улаанбаатар', '№285', '21:00:00', '06:00:00', 'Өдөр бүр', 24000, 'Купе, Плацкарт вагонтой'),
+('train', 'Улаанбаатар - Замын-Үүд (Сайншандаар дайрах)', '№34', '16:50:00', '00:15:00', 'Өдөр бүр', 22000, 'Хурдан галт тэрэг'),
+('train', 'Сайншанд - Замын-Үүд', '№686', '04:30:00', '08:20:00', 'Өдөр бүр', 9500, 'Нийтийн вагон'),
+('bus', 'Улаанбаатар - Сайншанд', 'Автобус', '08:00:00', '14:30:00', 'Өдөр бүр', 25000, 'Төв автовокзалаас гарна'),
+('bus', 'Сайншанд - Улаанбаатар', 'Автобус', '14:00:00', '20:30:00', 'Өдөр бүр', 25000, 'Сайншанд автовокзалаас гарна');
+
+-- 5. Seed Menu Items
+INSERT INTO menu_items (business_id, name, price, description, image_url, is_today_special) VALUES
+(
+  (SELECT id FROM businesses WHERE slug = 'shand-asia-restaurant' LIMIT 1),
+  'Ази комбо өдрийн хоол (Цуйван + Чинжүүтэй үхрийн мах + Шөл)',
+  12000,
+  'Даваа-Баасан гарагт 12:00-15:00 хооронд үйлчилнэ. Сүүн цай дагалдана.',
+  'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500&auto=format&fit=crop&q=60',
+  true
+),
+(
+  (SELECT id FROM businesses WHERE slug = 'shand-asia-restaurant' LIMIT 1),
+  'Монгол комбо өдрийн хоол (Борцтой шөл + Хуушуур)',
+  10500,
+  'Уламжлалт аргаар бэлтгэсэн амтат монгол хоолны багц.',
+  'https://images.unsplash.com/photo-1552566626-52f8b828add9?w=500&auto=format&fit=crop&q=60',
+  false
+),
+(
+  (SELECT id FROM businesses WHERE slug = 'shand-grand-coffee' LIMIT 1),
+  'Кофе ба Кекс Багц (Капучино + Шоколадтай кекс)',
+  8500,
+  'Үдээс хойшхи цагт эрч хүч өгөх амтат багц.',
+  'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&auto=format&fit=crop&q=60',
+  true
+);
+

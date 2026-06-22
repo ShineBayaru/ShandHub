@@ -4,27 +4,16 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import Header from "@/components/Header";
 
 export default function BizDetailPage() {
   const params = useParams();
   const slug = params.slug as string;
   
   const [biz, setBiz] = useState<any>(null);
+  const [posts, setPosts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [scrolled, setScrolled] = useState(false);
   const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   useEffect(() => {
     const fetchBiz = async () => {
@@ -34,7 +23,18 @@ export default function BizDetailPage() {
         .eq("slug", slug)
         .single();
         
-      if (data) setBiz(data);
+      if (data) {
+        setBiz(data);
+        
+        // Fetch posts for this business
+        const { data: bizPosts } = await supabase
+          .from("posts")
+          .select("*")
+          .eq("business_id", data.id)
+          .order("created_at", { ascending: false });
+          
+        if (bizPosts) setPosts(bizPosts);
+      }
       setLoading(false);
     };
 
@@ -43,7 +43,7 @@ export default function BizDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-800">
+      <div className="min-h-screen flex items-center justify-center bg-[#020617] text-slate-100">
         <div className="flex items-center gap-2">
           <span className="pulse-online"></span>
           <span className="font-bold">Уншиж байна...</span>
@@ -54,9 +54,9 @@ export default function BizDetailPage() {
   
   if (!biz) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-slate-50 text-slate-800">
+      <div className="min-h-screen flex flex-col items-center justify-center bg-[#020617] text-slate-100">
         <h1 className="text-2xl font-bold mb-4">Бизнес олдсонгүй</h1>
-        <Link href="/biz" className="text-primary hover:underline font-bold">Бүх бизнесүүд рүү буцах</Link>
+        <Link href="/biz" className="text-orange-500 hover:text-orange-400 hover:underline font-bold">Бүх бизнесүүд рүү буцах</Link>
       </div>
     );
   }
@@ -178,48 +178,22 @@ export default function BizDetailPage() {
   const serviceIcon = getServiceIcon(biz.categories?.slug || "default");
 
   return (
-    <div className="min-h-screen bg-slate-50/50 text-slate-800 flex flex-col font-sans antialiased selection:bg-indigo-100">
+    <div className="min-h-screen bg-[#020617] text-slate-100 flex flex-col font-sans antialiased selection:bg-[#FF4D00] selection:text-white">
       {/* Navigation Header */}
-      <header className={`sticky top-0 z-50 transition-all duration-300 w-full ${scrolled ? "bg-[#0f0d0c]/95 backdrop-blur-md border-b border-orange-950/20 shadow-lg text-white" : "bg-[#0f0d0c] border-b border-orange-950/10 text-white"}`}>
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <nav className="h-20 flex items-center justify-between gap-4 md:gap-8">
-            <div className="flex items-center gap-8 md:gap-12 shrink-0">
-              <Link href="/" className="text-xl md:text-2xl font-black text-white tracking-tight flex items-center gap-2 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2 rounded-lg">
-                <span className="w-8 h-8 rounded-lg bg-orange-600 flex items-center justify-center text-white font-black text-lg transition-transform group-hover:rotate-6">S</span>
-                <span>Shand<span className="text-white font-black">Hub</span></span>
-              </Link>
-              <div className="hidden md:flex gap-6 items-center">
-                <Link href="/biz" className="text-sm font-bold text-slate-300 hover:text-white transition-colors py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2 rounded-md">
-                  Бүх бизнес
-                </Link>
-              </div>
-            </div>
-            
-            <div className="flex items-center gap-4 md:gap-6 justify-end flex-1">
-              <div className="flex items-center gap-3 shrink-0">
-                <Link href="/admin" className="hidden sm:inline-flex items-center bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs px-5 py-2.5 rounded-full transition-all text-center tracking-tight shadow-md hover:shadow-orange-600/20 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2">
-                  Бизнес нэмэх
-                </Link>
-                <Link href="/admin" className="text-slate-300 font-bold text-xs md:text-sm hover:text-white transition-colors px-3 py-2 border border-transparent hover:border-slate-800 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2">
-                  Нэвтрэх
-                </Link>
-              </div>
-            </div>
-          </nav>
-        </div>
-      </header>
+      <Header />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 flex-grow w-full relative">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 md:pb-16 flex-grow w-full relative bg-[#020617]">
         {/* Glow Decor Blobs */}
-        <div className="absolute top-[30%] right-[-200px] w-[500px] h-[500px] bg-violet-500/5 blur-[120px] rounded-full pointer-events-none -z-10"></div>
+        <div className="absolute top-[10%] left-[-200px] w-[600px] h-[600px] bg-indigo-500/5 blur-[120px] rounded-full pointer-events-none -z-10"></div>
+        <div className="absolute bottom-[20%] right-[-200px] w-[500px] h-[500px] bg-orange-500/5 blur-[120px] rounded-full pointer-events-none -z-10"></div>
 
         {/* Breadcrumb */}
         <nav className="flex items-center gap-2 mb-6 text-slate-400 font-caption text-xs font-semibold">
-          <Link className="hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded-sm" href="/">Home</Link>
+          <Link className="hover:text-orange-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-sm" href="/">Home</Link>
           <span className="material-symbols-outlined text-[14px]">chevron_right</span>
-          <Link className="hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 rounded-sm" href="/biz">Үйлчилгээнүүд</Link>
+          <Link className="hover:text-orange-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 rounded-sm" href="/biz">Үйлчилгээнүүд</Link>
           <span className="material-symbols-outlined text-[14px]">chevron_right</span>
-          <span className="text-slate-800 font-bold">{biz.name}</span>
+          <span className="text-white font-bold">{biz.name}</span>
         </nav>
 
         {/* Business Header */}
@@ -227,30 +201,30 @@ export default function BizDetailPage() {
           <div>
             <div className="flex items-center gap-3 mb-2 flex-wrap">
               {biz.is_premium && (
-                <span className="bg-slate-900 text-white px-3 py-1 rounded-full text-[9px] font-black tracking-widest uppercase shadow-sm">
+                <span className="bg-orange-600 text-white px-3 py-1 rounded-full text-[9px] font-black tracking-widest uppercase shadow-sm">
                   PREMIUM
                 </span>
               )}
-              <span className="flex items-center gap-1 text-emerald-600 text-xs font-bold tracking-tight">
+              <span className="flex items-center gap-1 text-orange-500 text-xs font-bold tracking-tight">
                 <span className="pulse-online"></span>
                 Үйл ажиллагаа хэвийн
               </span>
             </div>
             
-            <h1 className="text-3xl md:text-5xl font-black text-slate-900 flex items-center gap-2.5 tracking-tight">
+            <h1 className="text-3xl md:text-5xl font-black text-white flex items-center gap-2.5 tracking-tight">
               {biz.name}
-              <span className="material-symbols-outlined text-indigo-600 text-[28px] md:text-[34px]" style={{ fontVariationSettings: "'FILL' 1" }} title="Баталгаажсан">verified</span>
+              <span className="material-symbols-outlined text-orange-500 text-[28px] md:text-[34px]" style={{ fontVariationSettings: "'FILL' 1" }} title="Баталгаажсан">verified</span>
             </h1>
             
-            <p className="text-slate-500 font-bold text-xs md:text-sm mt-2 flex items-center gap-2">
-              <span className="material-symbols-outlined text-indigo-500 text-[18px]">location_on</span>
+            <p className="text-slate-400 font-bold text-xs md:text-sm mt-2 flex items-center gap-2">
+              <span className="material-symbols-outlined text-orange-500 text-[18px]">location_on</span>
               {biz.address || "Сайншанд хот"}
             </p>
           </div>
 
           <div className="flex gap-3">
             {biz.phone && (
-              <a href={`tel:${biz.phone}`} className="flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-6 py-3.5 rounded-xl text-xs font-bold shadow-sm transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2" aria-label="Утас руу залгах">
+              <a href={`tel:${biz.phone}`} className="flex items-center gap-2 bg-[#FF4D00] hover:bg-[#FF4D00]/90 text-white px-6 py-3.5 rounded-xl text-xs font-bold shadow-lg transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2" aria-label="Утас руу залгах">
                 <span className="material-symbols-outlined text-[18px]">call</span>
                 Холбоо барих
               </a>
@@ -261,16 +235,16 @@ export default function BizDetailPage() {
                 setCopied(true);
                 setTimeout(() => setCopied(false), 3000);
               }}
-              className="flex items-center justify-center w-12 h-12 rounded-xl border border-slate-200 hover:bg-slate-50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2"
+              className="flex items-center justify-center w-12 h-12 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
               aria-label="Бизнесийн хаяг хуулах"
             >
-              <span className="material-symbols-outlined text-[20px] text-slate-500">share</span>
+              <span className="material-symbols-outlined text-[20px] text-slate-300">share</span>
             </button>
           </div>
         </div>
 
         {/* Image Gallery Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-4 h-[300px] md:h-[480px] mb-8 overflow-hidden shrink-0 border border-slate-100 rounded-3xl shadow-sm">
+        <div className="grid grid-cols-1 md:grid-cols-4 grid-rows-2 gap-4 h-[300px] md:h-[480px] mb-8 overflow-hidden shrink-0 border border-white/5 rounded-3xl shadow-2xl bg-[#0b1026]/20">
           <div className="md:col-span-2 md:row-span-2 overflow-hidden relative group h-full">
             <img 
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
@@ -322,45 +296,85 @@ export default function BizDetailPage() {
           {/* Left Column */}
           <div className="lg:col-span-2 space-y-8">
             
+            {/* Active Posts (Deals, Jobs, News) */}
+            {posts.length > 0 && (
+              <section className="bg-[#0b1026]/40 backdrop-blur-md p-8 rounded-3xl border border-white/5 shadow-2xl">
+                <h2 className="text-lg font-bold mb-6 flex items-center gap-2.5 text-white tracking-tight">
+                  <span className="material-symbols-outlined text-orange-500">campaign</span>
+                  Идэвхтэй зар, мэдээлэл
+                </h2>
+                <div className="space-y-4">
+                  {posts.map((post) => (
+                    <div key={post.id} className="p-5 rounded-2xl bg-white/5 border border-white/10 hover:border-orange-500/30 transition-all">
+                      <div className="flex justify-between items-start gap-4 mb-2">
+                        <span className={`px-2.5 py-0.5 rounded-full text-[9px] font-black tracking-widest uppercase border ${
+                          post.type === 'deal' ? 'bg-rose-500/20 text-rose-300 border-rose-500/30' :
+                          post.type === 'job' ? 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' :
+                          post.type === 'news' ? 'bg-sky-500/20 text-sky-300 border-sky-500/30' :
+                          'bg-amber-500/20 text-amber-300 border-amber-500/30'
+                        }`}>
+                          {post.type === 'deal' ? 'Хямдрал' :
+                           post.type === 'job' ? 'Ажлын зар' :
+                           post.type === 'news' ? 'Мэдээлэл' : 'Арга хэмжээ'}
+                        </span>
+                        <span className="text-[10px] text-slate-400 font-semibold">
+                          {new Date(post.created_at).toLocaleDateString("mn-MN")}
+                        </span>
+                      </div>
+                      <h3 className="font-bold text-md text-white mb-2">{post.title}</h3>
+                      <p className="text-xs text-slate-300 font-semibold leading-relaxed whitespace-pre-line">{post.content}</p>
+                      
+                      {post.expires_at && (
+                        <div className="mt-3 flex items-center gap-1.5 text-[10px] text-rose-400 font-bold">
+                          <span className="material-symbols-outlined text-sm">alarm</span>
+                          Дуусах хугацаа: {new Date(post.expires_at).toLocaleDateString("mn-MN")}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {/* Services Widget */}
-            <section className="bg-white p-8 rounded-3xl border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.005)]">
-              <h2 className="text-lg font-bold mb-6 flex items-center gap-2.5 text-slate-900 tracking-tight">
-                <span className="material-symbols-outlined text-indigo-600">{serviceIcon}</span>
+            <section className="bg-[#0b1026]/40 backdrop-blur-md p-8 rounded-3xl border border-white/5 shadow-2xl">
+              <h2 className="text-lg font-bold mb-6 flex items-center gap-2.5 text-white tracking-tight">
+                <span className="material-symbols-outlined text-orange-500">{serviceIcon}</span>
                 Үйлчилгээ ба Үнэ
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {mockServices.map((service, index) => (
-                  <div key={index} className="p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-indigo-200 transition-colors group">
+                  <div key={index} className="p-4 rounded-2xl bg-white/[0.03] border border-white/5 hover:border-orange-500/30 transition-colors group">
                     <div className="flex justify-between items-center mb-1.5 flex-wrap gap-1">
-                      <span className="font-bold text-slate-800 text-sm">{service.name}</span>
-                      <span className="text-indigo-600 font-bold text-xs">{service.price}</span>
+                      <span className="font-bold text-white text-sm">{service.name}</span>
+                      <span className="text-orange-400 font-bold text-xs">{service.price}</span>
                     </div>
-                    <p className="text-slate-500 font-semibold text-[11px] leading-normal">{service.desc}</p>
+                    <p className="text-slate-400 font-semibold text-[11px] leading-normal">{service.desc}</p>
                   </div>
                 ))}
               </div>
             </section>
 
             {/* Description / About */}
-            <section className="bg-white p-8 rounded-3xl border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.005)]">
-              <h2 className="text-lg font-bold mb-4 text-slate-900 tracking-tight">Танилцуулга мэдээлэл</h2>
-              <p className="text-slate-600 leading-relaxed mb-6 whitespace-pre-line text-sm font-semibold">
+            <section className="bg-[#0b1026]/40 backdrop-blur-md p-8 rounded-3xl border border-white/5 shadow-2xl">
+              <h2 className="text-lg font-bold mb-4 text-white tracking-tight">Танилцуулга мэдээлэл</h2>
+              <p className="text-slate-300 leading-relaxed mb-6 whitespace-pre-line text-sm font-semibold">
                 {biz.description || "Байгууллагын танилцуулга мэдээлэл одоогоор оруулаагүй байна."}
               </p>
               
               {/* Feature Tags */}
               <div className="flex flex-wrap gap-2">
-                <span className="px-4 py-2 bg-slate-50 rounded-full text-xs font-bold flex items-center gap-2 text-slate-700 border border-slate-100 shadow-sm">
-                  <span className="material-symbols-outlined text-[16px] text-indigo-500">wifi</span> Free WiFi
+                <span className="px-4 py-2 bg-white/5 rounded-full text-xs font-bold flex items-center gap-2 text-slate-300 border border-white/5 shadow-sm">
+                  <span className="material-symbols-outlined text-[16px] text-orange-500">wifi</span> Free WiFi
                 </span>
-                <span className="px-4 py-2 bg-slate-50 rounded-full text-xs font-bold flex items-center gap-2 text-slate-700 border border-slate-100 shadow-sm">
-                  <span className="material-symbols-outlined text-[16px] text-indigo-500">local_parking</span> Зогсоолтой
+                <span className="px-4 py-2 bg-white/5 rounded-full text-xs font-bold flex items-center gap-2 text-slate-300 border border-white/5 shadow-sm">
+                  <span className="material-symbols-outlined text-[16px] text-orange-500">local_parking</span> Зогсоолтой
                 </span>
-                <span className="px-4 py-2 bg-slate-50 rounded-full text-xs font-bold flex items-center gap-2 text-slate-700 border border-slate-100 shadow-sm">
-                  <span className="material-symbols-outlined text-[16px] text-indigo-500">credit_card</span> Картаар уншина
+                <span className="px-4 py-2 bg-white/5 rounded-full text-xs font-bold flex items-center gap-2 text-slate-300 border border-white/5 shadow-sm">
+                  <span className="material-symbols-outlined text-[16px] text-orange-500">credit_card</span> Картаар уншина
                 </span>
-                <span className="px-4 py-2 bg-slate-50 rounded-full text-xs font-bold flex items-center gap-2 text-slate-700 border border-slate-100 shadow-sm">
-                  <span className="material-symbols-outlined text-[16px] text-indigo-500">coffee</span> Хүлээлгийн танхим
+                <span className="px-4 py-2 bg-white/5 rounded-full text-xs font-bold flex items-center gap-2 text-slate-300 border border-white/5 shadow-sm">
+                  <span className="material-symbols-outlined text-[16px] text-orange-500">coffee</span> Хүлээлгийн танхим
                 </span>
               </div>
             </section>
@@ -370,29 +384,29 @@ export default function BizDetailPage() {
           <div className="space-y-6">
             
             {/* Contact Card */}
-            <section className="bg-slate-950 text-white p-8 rounded-3xl shadow-lg relative overflow-hidden">
-              <div className="absolute -right-10 -top-10 w-40 h-40 bg-white/5 rounded-full blur-3xl"></div>
+            <section className="bg-[#0b1026]/40 backdrop-blur-md p-8 rounded-3xl border border-white/5 shadow-2xl relative overflow-hidden">
+              <div className="absolute -right-10 -top-10 w-40 h-40 bg-[#FF4D00]/5 rounded-full blur-3xl"></div>
               <h3 className="text-xs font-black mb-6 relative z-10 uppercase tracking-widest text-slate-400">Холбоо барих</h3>
               
               <div className="space-y-5 relative z-10">
                 <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                  <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
                     <span className="material-symbols-outlined text-white text-[18px]">call</span>
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold opacity-60">Утасны дугаар</p>
-                    <p className="font-bold text-md">{biz.phone || "-"}</p>
+                    <p className="text-[10px] font-bold opacity-60 text-slate-400">Утасны дугаар</p>
+                    <p className="font-bold text-md text-white">{biz.phone || "-"}</p>
                   </div>
                 </div>
 
                 {biz.social_facebook && (
                   <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
                       <span className="material-symbols-outlined text-white text-[18px]">public</span>
                     </div>
                     <div>
-                      <p className="text-[10px] font-bold opacity-60">Facebook хуудас</p>
-                      <a href={biz.social_facebook} target="_blank" rel="noopener noreferrer" className="font-bold text-sm hover:underline hover:text-indigo-400 break-all">
+                      <p className="text-[10px] font-bold opacity-60 text-slate-400">Facebook хуудас</p>
+                      <a href={biz.social_facebook} target="_blank" rel="noopener noreferrer" className="font-bold text-sm hover:underline hover:text-orange-400 break-all text-white">
                         {biz.name} Facebook
                       </a>
                     </div>
@@ -401,12 +415,12 @@ export default function BizDetailPage() {
 
                 {biz.social_instagram && (
                   <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center">
                       <span className="material-symbols-outlined text-white text-[18px]">group</span>
                     </div>
                     <div>
-                      <p className="text-[10px] font-bold opacity-60">Instagram хаяг</p>
-                      <a href={biz.social_instagram} target="_blank" rel="noopener noreferrer" className="font-bold text-sm hover:underline hover:text-indigo-400 break-all">
+                      <p className="text-[10px] font-bold opacity-60 text-slate-400">Instagram хаяг</p>
+                      <a href={biz.social_instagram} target="_blank" rel="noopener noreferrer" className="font-bold text-sm hover:underline hover:text-orange-400 break-all text-white">
                         Instagram
                       </a>
                     </div>
@@ -414,7 +428,7 @@ export default function BizDetailPage() {
                 )}
                 
                 {biz.phone && (
-                  <a href={`tel:${biz.phone}`} className="w-full bg-white hover:bg-slate-100 text-slate-900 py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 transition-all active:scale-95 mt-6 shadow-sm text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600 focus-visible:ring-offset-2" aria-label="Утсаар ярих">
+                  <a href={`tel:${biz.phone}`} className="w-full bg-white hover:bg-orange-500 text-slate-950 hover:text-white py-3.5 rounded-xl font-bold flex items-center justify-center gap-2 transition-all active:scale-95 mt-6 shadow-sm text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2" aria-label="Утсаар ярих">
                     <span className="material-symbols-outlined text-[16px]">call</span>
                     Утсаар ярих
                   </a>
@@ -423,30 +437,30 @@ export default function BizDetailPage() {
             </section>
 
             {/* Schedule Card */}
-            <section className="bg-white p-8 rounded-3xl border border-slate-100 shadow-[0_8px_30px_rgb(0,0,0,0.005)]">
-              <h3 className="text-xs font-bold mb-5 flex items-center gap-2 text-slate-900 uppercase tracking-widest border-b border-slate-100 pb-3">
-                <span className="material-symbols-outlined text-indigo-500 text-[18px]">schedule</span>
+            <section className="bg-[#0b1026]/40 backdrop-blur-md p-8 rounded-3xl border border-white/5 shadow-2xl">
+              <h3 className="text-xs font-bold mb-5 flex items-center gap-2 text-white uppercase tracking-widest border-b border-white/5 pb-3">
+                <span className="material-symbols-outlined text-orange-500 text-[18px]">schedule</span>
                 Ажиллах цаг
               </h3>
               <div className="space-y-3.5">
                 <div className="flex justify-between items-center text-xs font-semibold">
-                  <span className="text-slate-500">Даваа - Баасан</span>
-                  <span className="font-bold text-slate-800">10:00 – 20:00</span>
+                  <span className="text-slate-400">Даваа - Баасан</span>
+                  <span className="font-bold text-slate-200">10:00 – 20:00</span>
                 </div>
                 <div className="flex justify-between items-center text-xs font-semibold">
-                  <span className="text-slate-500">Бямба</span>
-                  <span className="font-bold text-slate-800">11:00 – 19:00</span>
+                  <span className="text-slate-400">Бямба</span>
+                  <span className="font-bold text-slate-200">11:00 – 19:00</span>
                 </div>
                 <div className="flex justify-between items-center text-xs font-semibold">
-                  <span className="text-slate-500">Ням</span>
-                  <span className="text-red-500 font-bold">Амарна</span>
+                  <span className="text-slate-400">Ням</span>
+                  <span className="text-rose-400 font-bold">Амарна</span>
                 </div>
               </div>
             </section>
 
             {/* Map Section */}
             {biz.location_lat && biz.location_lng ? (
-              <section className="bg-white p-2.5 rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
+              <section className="bg-[#0b1026]/40 backdrop-blur-md p-2.5 rounded-3xl border border-white/5 shadow-2xl overflow-hidden">
                 <div className="h-44 rounded-2xl overflow-hidden">
                   <iframe
                     width="100%"
@@ -461,17 +475,17 @@ export default function BizDetailPage() {
                     loading="lazy"
                   ></iframe>
                 </div>
-                <div className="p-2 font-caption text-slate-500 text-[11px] leading-tight flex items-center gap-1.5 mt-1 font-semibold">
-                  <span className="material-symbols-outlined text-indigo-500 text-sm">location_on</span>
+                <div className="p-2 font-caption text-slate-400 text-[11px] leading-tight flex items-center gap-1.5 mt-1 font-semibold">
+                  <span className="material-symbols-outlined text-orange-500 text-sm">location_on</span>
                   <span>{biz.address || "Дорноговь, Сайншанд хот"}</span>
                 </div>
               </section>
             ) : (
-              <section className="bg-white p-2.5 rounded-3xl border border-slate-100 shadow-sm overflow-hidden">
-                <div className="h-44 bg-slate-100 rounded-2xl relative flex items-center justify-center overflow-hidden">
+              <section className="bg-[#0b1026]/40 backdrop-blur-md p-2.5 rounded-3xl border border-white/5 shadow-2xl overflow-hidden">
+                <div className="h-44 bg-white/5 rounded-2xl relative flex items-center justify-center overflow-hidden">
                   <div className="relative z-10 flex flex-col items-center gap-2">
-                    <span className="material-symbols-outlined text-indigo-500 text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>location_on</span>
-                    <span className="bg-white/90 px-4 py-1.5 rounded-full font-label-md text-slate-800 text-[10px] shadow-sm font-bold tracking-tight">Сайншанд хот</span>
+                    <span className="material-symbols-outlined text-orange-500 text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>location_on</span>
+                    <span className="bg-white/10 text-white border border-white/10 backdrop-blur-sm px-4 py-1.5 rounded-full font-label-md text-[10px] shadow-sm font-bold tracking-tight">Сайншанд хот</span>
                   </div>
                 </div>
               </section>
@@ -525,9 +539,34 @@ export default function BizDetailPage() {
 
       {/* Toast Notification */}
       {copied && (
-        <div className="fixed bottom-6 right-6 bg-slate-900 text-white text-xs font-bold px-5 py-3.5 rounded-2xl shadow-xl z-50 flex items-center gap-2 border border-slate-800 transition-all duration-300 animate-bounce">
-          <span className="material-symbols-outlined text-emerald-400 text-sm">check_circle</span>
+        <div className="fixed bottom-6 right-6 bg-slate-950 text-white text-xs font-bold px-5 py-3.5 rounded-2xl shadow-xl z-50 flex items-center gap-2 border border-white/10 transition-all duration-300 animate-bounce">
+          <span className="material-symbols-outlined text-orange-500 text-sm">check_circle</span>
           Холбоос амжилттай хуулагдлаа!
+        </div>
+      )}
+
+      {/* Sticky Mobile CTA */}
+      {biz.phone && (
+        <div className="fixed bottom-0 left-0 right-0 p-4 bg-[#020617]/95 backdrop-blur-lg border-t border-white/5 z-40 md:hidden flex gap-3 shadow-2xl">
+          <a 
+            href={`tel:${biz.phone}`} 
+            className="flex-grow flex items-center justify-center gap-2 bg-[#FF4D00] hover:bg-[#FF4D00]/90 text-white py-3.5 rounded-xl text-sm font-bold shadow-lg transition-all active:scale-95"
+            aria-label="Утас руу залгах"
+          >
+            <span className="material-symbols-outlined text-[20px]">call</span>
+            Холбоо барих ({biz.phone})
+          </a>
+          <button 
+            onClick={() => {
+              navigator.clipboard.writeText(window.location.href);
+              setCopied(true);
+              setTimeout(() => setCopied(false), 3000);
+            }}
+            className="flex items-center justify-center w-12 h-12 rounded-xl border border-white/10 bg-white/5 text-slate-300 hover:text-white transition-colors cursor-pointer"
+            aria-label="Хуваалцах"
+          >
+            <span className="material-symbols-outlined text-[20px]">share</span>
+          </button>
         </div>
       )}
     </div>
